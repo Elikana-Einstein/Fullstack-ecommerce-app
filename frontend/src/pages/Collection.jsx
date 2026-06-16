@@ -1,13 +1,16 @@
 import { assets, products } from '../assets/assets'
 import ProductCard from '../components/ProductCard'
+import { useStore } from '../store/useStore'
 
 const Collection = () => {
+    const {searchBar} = useStore();
+
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-screen-xl mx-auto px-4 sm:px-8 lg:px-12 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8">
 
         {/* Search Bar */}
-        <div className="flex items-center gap-3 border border-gray-200 rounded-full px-5 py-2.5 w-full max-w-sm mx-auto mb-8 bg-gray-50 focus-within:bg-white focus-within:border-gray-400 transition-all">
+        <div className={`${searchBar? 'flex':'hidden'}  items-center  gap-3 border border-gray-200 rounded-full px-5 py-2.5 w-full max-w-sm mx-auto mb-8 bg-gray-50 focus-within:bg-white focus-within:border-gray-400 transition-all`}>
           <input
             type="text"
             placeholder="Search products..."
@@ -19,7 +22,7 @@ const Collection = () => {
         <div className="flex gap-8">
 
           {/* Filters */}
-          <aside className="hidden sm:flex flex-col gap-4 w-44 flex-shrink-0">
+          <aside className="hidden sm:flex flex-col gap-4 w-44 shrink-0">
             <h1 className="text-xs font-semibold tracking-widest text-gray-400 uppercase">Filters</h1>
 
             <div className="border border-gray-200 rounded-lg overflow-hidden">

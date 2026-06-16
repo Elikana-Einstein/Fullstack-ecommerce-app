@@ -1,9 +1,14 @@
 import { useState } from "react";
 import { assets } from "../assets/assets";
+import { Link, useNavigate } from "react-router-dom";
+import { useStore } from "../store/useStore";
 
 const Navbar = () => {
-  const [visible, setVisible] = useState(false);
-const [active,setActive] = useState("home")
+    const [visible, setVisible] = useState(false);
+    const active = useStore((state)=>state.activeLink);
+    const setActive = useStore((state)=>state.setActiveNav);
+    const toggleSearchBar = useStore((state)=>state.toggleSearchBar)
+    const navigate = useNavigate()
   return (
     <nav className="flex items-center justify-between py-5 font-medium px-4 sm:px-10 md:px-12 lg:px-20 xl:px-40 bg-orange-800 backdrop-blur-md sticky top-0 z-50 sticky-nav">
       
@@ -15,41 +20,34 @@ const [active,setActive] = useState("home")
       />
 
       {/* Desktop Navigation */}
-      <ul className="hidden sm:flex gap-5 text-sm text-gray-700">
-        <li>
-          <a href="/" className={`flex flex-col items-center gap-1 ${active === "home" ? "border-b-3" : ""}`} onClick={() => setActive("home")}>
+      <nav className="hidden sm:flex gap-5 text-sm text-gray-700">
+          <Link to="/" className={`flex flex-col items-center gap-1 ${active === "home" ? "border-b-3" : ""}`} onClick={() => setActive("home")}>
             <p>HOME</p>
             <hr className="w-2/4 border-none h-[1.5px] bg-gray-700 hidden" />
-          </a>
-        </li>
+          </Link>
 
-        <li>
-          <a href="/collection" className={`flex flex-col items-center gap-1 ${active === "collection" ? "border-b-3" : ""}`} onClick={() => setActive("collection")}>
+          <Link to="/collection" className={`flex flex-col items-center gap-1 ${active === "collection" ? "border-b-3" : ""}`} onClick={() => setActive("collection")}>
             <p>COLLECTION</p>
             <hr className="w-2/4 border-none h-[1.5px] bg-gray-700 hidden" />
-          </a>
-        </li>
+          </Link>
 
-        <li>
-          <a href="/about" className={`flex flex-col items-center gap-1 ${active === "about" ? "border-b-3" : ""}`} onClick={() => setActive("about")}>
+          <Link to="/about" className={`flex flex-col items-center gap-1 ${active === "about" ? "border-b-3" : ""}`} onClick={() => setActive("about")}>
             <p>ABOUT</p>
             <hr className="w-2/4 border-none h-[1.5px] bg-gray-700 hidden" />
-          </a>
-        </li>
+          </Link>
 
-        <li>
-          <a href="/contact" className={`flex flex-col items-center gap-1 ${active === "contact" ? "border-b-3" : ""}`} onClick={() => setActive("contact")}>
+          <Link to="/contact" className={`flex flex-col items-center gap-1 ${active === "contact" ? "border-b-3" : ""}`} onClick={() => setActive("contact")}>
             <p>CONTACT</p>
             <hr className="w-2/4 border-none h-[1.5px] bg-gray-700 hidden" />
-          </a>
-        </li>
-      </ul>
+          </Link>
+      </nav>
 
       {/* Right Side Icons */}
       <div className="flex items-center gap-6">
         
         {/* Search */}
         <img
+        onClick={toggleSearchBar}
           src={assets.search_icon}
           alt="Search"
           className="w-5 cursor-pointer"
@@ -57,6 +55,7 @@ const [active,setActive] = useState("home")
 
         {/* Profile */}
         <img
+        onClick={()=>navigate('/login')}
           src={assets.profile_icon}
           alt="Profile"
           className="w-5 cursor-pointer"
@@ -65,6 +64,7 @@ const [active,setActive] = useState("home")
         {/* Cart */}
         <div className="relative cursor-pointer">
           <img
+          onClick={()=>navigate('/cart')}
             src={assets.cart_icon}
             alt="Cart"
             className="w-5 min-w-5"

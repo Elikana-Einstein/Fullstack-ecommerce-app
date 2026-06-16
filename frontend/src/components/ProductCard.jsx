@@ -1,6 +1,9 @@
+import { useNavigate } from "react-router-dom";
 const ProductCard = ({ product }) => {
+
+  const navigate = useNavigate();
   return (
-    <div className="group cursor-pointer">
+    <div className="group cursor-pointer" onClick={()=>navigate(`/collection/${product._id}`)}>
       {/* Product Image */}
       <div className="overflow-hidden rounded-lg bg-gray-100">
         <img

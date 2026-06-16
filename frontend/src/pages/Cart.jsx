@@ -1,11 +1,11 @@
-import  { useContext } from 'react'
-
+import { useNavigate } from 'react-router-dom'
+import {products} from '../assets/assets'
 const Cart = () => {
-  const {  products, currency } = useContext()
-
+  const currency = 'ksh'
+  const navigate = useNavigate()
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-screen-xl mx-auto px-4 sm:px-8 lg:px-12 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12">
 
         {/* Heading */}
         <div className="flex items-center gap-4 mb-12">
@@ -17,14 +17,14 @@ const Cart = () => {
 
           {/* Cart Items */}
           <div className="flex-1 flex flex-col divide-y divide-gray-100">
-            {products.map((product) => (
+            {products.slice(5,10).map((product) => (
               <div key={product._id} className="flex gap-5 py-6">
 
                 {/* Image */}
                 <img
                   src={product.image[0]}
                   alt={product.name}
-                  className="w-24 h-24 object-cover rounded-lg flex-shrink-0"
+                  className="w-24 h-24 object-cover rounded-lg shrink-0"
                 />
 
                 {/* Info */}
@@ -35,7 +35,7 @@ const Cart = () => {
                       <p className="text-xs text-gray-400 mt-0.5">Size: M</p>
                     </div>
                     <p className="text-sm font-semibold text-gray-900 whitespace-nowrap">
-                      {currency}{product.price}
+                       <span className='text-sm text-gray-400'>{currency}</span> {product.price}
                     </p>
                   </div>
 
@@ -59,7 +59,7 @@ const Cart = () => {
           </div>
 
           {/* Order Summary */}
-          <div className="lg:w-80 flex-shrink-0">
+          <div className="lg:w-80 shrink-0">
             <div className="bg-gray-50 rounded-2xl px-6 py-8 flex flex-col gap-5 sticky top-8">
               <h2 className="text-xs font-semibold tracking-widest text-gray-400 uppercase">Order Summary</h2>
 
@@ -97,7 +97,7 @@ const Cart = () => {
                 </button>
               </div>
 
-              <button className="w-full bg-gray-900 text-white text-sm font-medium py-3.5 rounded-full hover:bg-gray-700 transition-all">
+              <button onClick={()=>navigate('/checkout')} className="w-full bg-gray-900 text-white text-sm font-medium py-3.5 rounded-full hover:bg-gray-700 transition-all">
                 Checkout
               </button>
 

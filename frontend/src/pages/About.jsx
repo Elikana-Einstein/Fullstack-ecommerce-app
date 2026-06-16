@@ -3,7 +3,7 @@ import { assets } from "../assets/assets"
 const About = () => {
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-screen-xl mx-auto px-4 sm:px-8 lg:px-12 xl:px-40 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 xl:px-40 py-12">
 
         {/* Heading */}
         <div className="flex items-center gap-4 mb-12">

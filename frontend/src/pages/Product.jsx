@@ -1,12 +1,13 @@
 import  { useState } from 'react'
+import { products } from '../assets/assets'
 
-const Product = ({ product }) => {
+const Product = () => {
   const [selectedImage, setSelectedImage] = useState(0)
   const [selectedSize, setSelectedSize] = useState(null)
-
+  const product = products[1];
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-screen-xl mx-auto px-4 sm:px-8 lg:px-12 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12">
         <div className="flex flex-col lg:flex-row gap-12">
 
           {/* Images */}
@@ -19,7 +20,7 @@ const Product = ({ product }) => {
                   src={img}
                   alt={product.name}
                   onClick={() => setSelectedImage(index)}
-                  className={`w-16 h-16 object-cover rounded-lg cursor-pointer flex-shrink-0 transition-all border-2 ${
+                  className={`w-16 h-16 object-cover rounded-lg cursor-pointer shrink-0 transition-all border-2 ${
                     selectedImage === index
                       ? 'border-gray-900'
                       : 'border-transparent hover:border-gray-300'
@@ -63,7 +64,7 @@ const Product = ({ product }) => {
             <div>
               <h2 className="text-xs font-semibold tracking-widest text-gray-400 uppercase mb-3">Select Size</h2>
               <div className="flex flex-wrap gap-2">
-                {product.size.map((size, index) => (
+                {product.sizes.map((size, index) => (
                   <button
                     key={index}
                     onClick={() => setSelectedSize(size)}
@@ -94,7 +95,7 @@ const Product = ({ product }) => {
                 { icon: '✓', text: 'Easy 30-day returns' },
               ].map((perk) => (
                 <div key={perk.text} className="flex items-center gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-gray-100 text-gray-700 text-xs flex items-center justify-center font-semibold flex-shrink-0">
+                  <span className="w-5 h-5 rounded-full bg-gray-100 text-gray-700 text-xs flex items-center justify-center font-semibold shrink-0">
                     {perk.icon}
                   </span>
                   <p className="text-sm text-gray-500">{perk.text}</p>
