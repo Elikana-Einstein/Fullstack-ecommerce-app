@@ -11,17 +11,25 @@ const AuthPage = () => {
   })
   const {logIn,signUp} = useStore();
 
-  const auth=()=>{
+  const auth=async ()=>{
     if(login){
-      const data = logIn(form)
-      if(data){
-        toast.error(data)
+      const data = await logIn(form)
+      console.log(data,123);
+      
+      if(data.success){
+        toast.success(data.message)
+      }else{
+          toast.error(data.message)
       }
       
     }else{
-      const data = signUp(form)
-      if(data){
-        toast.error(data)
+      const data = await signUp(form)
+      
+      if(data.success){
+        toast.success(data.message) 
+      }else{
+        toast.error(data.message) 
+
       }
     }
   }

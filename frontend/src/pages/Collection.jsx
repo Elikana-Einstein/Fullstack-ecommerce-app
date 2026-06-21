@@ -1,10 +1,23 @@
-import { assets, products } from '../assets/assets'
+import { assets } from '../assets/assets'
 import ProductCard from '../components/ProductCard'
 import { useStore } from '../store/useStore'
-
+import {useEffect,useState} from 'react'
+import axios from 'axios'
 const Collection = () => {
-    const {searchBar} = useStore();
+    const {searchBar,url,image_url} = useStore();
+    const [products,setProducts]=useState([]);
+    useEffect(()=>{
+      const getAllProducts = async()=>{
+        const products = await axios.get(`${url}/products`);
+        setProducts(products.data.data)
+      }
+      getAllProducts();
 
+    },[])
+    useEffect(()=>{
+      console.log(products);
+      
+    },[products])
   return (
     <div className="min-h-screen bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-8">
@@ -71,7 +84,7 @@ const Collection = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
               {products.map(product => (
-                <ProductCard key={product._id} product={product} />
+                <ProductCard key={product.id} product={product} />
               ))}
             </div>
           </main>
